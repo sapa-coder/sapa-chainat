@@ -1,6 +1,6 @@
 # เว็บไซต์สภานักเรียน โรงเรียนชัยนาทพิทยาคม
 
-## วิธีติดตั้ง
+##  วิธีติดตั้ง
 1. สร้างโปรเจกต์ที่ supabase.com แล้วรันไฟล์ `schema.sql` ใน SQL Editor
 2. Supabase → Authentication → Users → Add user: อีเมล `sapa@sapa.local` รหัสผ่าน `sapa69` (ติ๊ก Auto Confirm)
 3. ใส่ URL และ anon key ใน `config.js`
