@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สภานักเรียน โรงเรียนชัยนาทพิทยาคม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1428;--navy2:#13213f;--gold:#e8c872;--gold2:#fff1c1;--gold3:#b8913a;--ink:#eef1f7;--mute:#9aa5bd}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--navy);line-height:1.8;font-weight:300;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,30%),rgba(232,200,114,.10),transparent 60%)}
+section,footer,nav{position:relative;z-index:1}
+section{padding:110px 24px}
+.wrap{max-width:1080px;margin:auto}
+.gold{background:linear-gradient(110deg,var(--gold3) 20%,var(--gold2) 40%,var(--gold) 50%,var(--gold3) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+h2{font-weight:700;font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:48px;text-align:center}
+h2::after{content:"";display:block;width:64px;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));z-index:200;box-shadow:0 0 12px var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:28px;padding:16px;backdrop-filter:blur(14px);background:rgba(10,20,40,.55);border-bottom:1px solid rgba(255,255,255,.07);z-index:100;font-size:.9rem;transform:translateY(-100%);transition:transform .5s}
+nav.on{transform:none}
+nav a{color:var(--mute);text-decoration:none;transition:color .3s}
+nav a:hover{color:var(--gold)}
+/* splash */
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#1b2f5a,#050a16 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;cursor:pointer;transition:opacity 1s,visibility 1s,transform 1s;text-align:center;padding:24px;overflow:hidden}
+#splash.hide{opacity:0;visibility:hidden;transform:scale(1.15)}
+#splash h1{font-weight:700;font-size:clamp(2.2rem,7vw,4.6rem);letter-spacing:.03em;filter:drop-shadow(0 0 24px rgba(232,200,114,.45))}
+#splash p{margin-top:28px;font-size:.9rem;color:var(--mute);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 9s ease-in-out infinite}
+.o1{width:320px;height:320px;background:#2a4a9a;left:8%;top:12%}.o2{width:260px;height:260px;background:#b8913a;right:10%;bottom:10%;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,-40px)}}
+/* silhouette */
+#next{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(232,200,114,.22),transparent 55%),linear-gradient(var(--navy),var(--navy2))}
+#next svg{width:min(230px,52vw);margin-bottom:36px;fill:url(#sg);filter:drop-shadow(0 0 30px rgba(232,200,114,.55));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+#next h2{margin:0;font-size:clamp(1.5rem,5vw,2.8rem)}#next h2::after{display:none}
+.hint{margin-top:40px;color:var(--mute);font-size:.85rem;animation:bob 2.4s infinite}
+/* glass + glossy */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(10px);border-radius:18px;position:relative;overflow:hidden}
+.glass::after,.photo::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .9s;pointer-events:none}
+.glass:hover::after,.photo:hover::after{left:140%}
+.tilt{transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.tilt:hover{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(232,200,114,.18)}
+.photo{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#1c2e55,#0e1a35);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.85rem;border:1px solid rgba(232,200,114,.35);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.photo:hover img{transform:scale(1.07)}
+/* president */
+.pres{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:56px;align-items:center;padding:40px}
+.pres .photo{box-shadow:0 0 0 6px rgba(232,200,114,.12),0 25px 60px rgba(0,0,0,.6),0 0 60px rgba(232,200,114,.25)}
+.role{color:var(--gold);font-weight:600}
+.pres h3{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:6px 0 22px}
+.quote{color:#cfd6e6;padding-left:22px;border-left:3px solid var(--gold);font-size:1.05rem}
+/* members */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.m{padding:16px}
+.m .photo{aspect-ratio:1;margin-bottom:16px}
+.m h4{font-weight:600;font-size:1.02rem}
+.m .role{font-size:.85rem;line-height:1.5;display:block;margin:2px 0 8px}
+.m p{font-size:.82rem;color:var(--mute);line-height:1.6}
+/* works */
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px}
+.w{padding:14px}
+.w img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.w time{font-size:.8rem;color:var(--gold)}
+.w h4{font-weight:600;margin:2px 0}.w p{font-size:.9rem;color:#c0c8da}
+.empty{color:var(--mute);text-align:center;grid-column:1/-1}
+footer{padding:40px 24px;text-align:center;font-size:.85rem;color:var(--mute);border-top:1px solid rgba(255,255,255,.08)}
+footer a{color:inherit}
+.reveal{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+.reveal.in.tilt{transition:transform .25s ease-out,box-shadow .3s}
+@media(max-width:760px){.pres{grid-template-columns:1fr;gap:28px;padding:22px}section{padding:80px 18px}nav{gap:16px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="#president">ประธาน</a><a href="#team">คณะกรรมการ</a><a href="#works">ผลงาน</a></nav>
+
+<div id="splash" role="button" tabindex="0" aria-label="เข้าสู่เว็บไซต์">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <h1 class="gold">Coming soon แล้วเจอกัน…..</h1>
+  <p>แตะเพื่อเข้าสู่เว็บไซต์</p>
+</div>
+
+<section id="next">
+  <svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset="1" stop-color="#b8913a"/></linearGradient></defs><circle cx="50" cy="26" r="20"/><path d="M10 130V88c0-18 14-30 40-30s40 12 40 30v42z"/></svg>
+  <h2 class="gold">ประธานนักเรียนคนต่อไปอาจจะเป็นคุณ</h2>
+  <div class="hint">เลื่อนลง ↓</div>
+</section>
+
+<section id="president"><div class="wrap">
+  <h2 class="reveal"><span class="gold">ประธานสภานักเรียน ปีการศึกษา 2569</span></h2>
+  <div class="pres glass reveal">
+    <div class="photo"><img src="images/president.jpg" alt="นางสาวสุฐิตา ประเสริฐดี" onerror="this.replaceWith('ใส่รูปที่ images/president.jpg')"></div>
+    <div>
+      <span class="role">ประธานสภานักเรียน โรงเรียนชัยนาทพิทยาคม</span>
+      <h3>นางสาวสุฐิตา ประเสริฐดี</h3>
+      <p class="quote">ขอบคุณทุกคนที่ไว้วางใจและเดินไปด้วยกันตลอดปีการศึกษานี้ ทุกกิจกรรมและทุกเสียงของนักเรียนมีความหมายกับเราเสมอ ขอฝากโรงเรียนของเราไว้กับรุ่นต่อไป (ข้อความตัวอย่าง)</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2 class="reveal"><span class="gold">คณะกรรมการสภานักเรียน</span></h2>
+  <div class="grid" id="members"></div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2 class="reveal"><span class="gold">ผลงานของสภานักเรียน</span></h2>
+  <div class="works" id="worksList"><p class="empty">กำลังโหลด…</p></div>
+</div></section>
+
+<footer>© สภานักเรียน โรงเรียนชัยนาทพิทยาคม · <a href="admin.html">สำหรับแอดมิน</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+// ===== Splash =====
+const splash=document.getElementById('splash');
+const enter=()=>{splash.classList.add('hide');try{sessionStorage.setItem('seen','1')}catch(e){}};
+splash.addEventListener('click',enter);
+splash.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
+try{if(sessionStorage.getItem('seen'))splash.classList.add('hide')}catch(e){}
+setTimeout(enter,10000);
+
+// ===== ลูกเล่น: แถบเลื่อน, เมนู, แสงตามเมาส์, reveal, 3D tilt =====
+const bar=document.getElementById('bar'),nav=document.getElementById('nav');
+addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ nav.classList.toggle('on',scrollY>innerHeight*.8);
+},{passive:true});
+addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+document.addEventListener('pointermove',e=>{
+ const t=e.target.closest&&e.target.closest('.tilt');
+ document.querySelectorAll('.tilt.on-t').forEach(el=>{if(el!==t){el.style.transform='';el.classList.remove('on-t')}});
+ if(!t||!t.classList.contains('in'))return;
+ const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ t.classList.add('on-t');t.style.transform=`perspective(800px) rotateX(${-y*10}deg) rotateY(${x*12}deg) translateY(-4px)`;
+});
+// ===== กรรมการ (แก้ข้อความ/ชื่อไฟล์รูปได้ที่นี่) =====
+const msg='ขอบคุณทุกคนที่ร่วมทำงานด้วยกัน ขอให้สภานักเรียนรุ่นต่อไปทำสิ่งดีๆ ต่อไป (ข้อความตัวอย่าง)';
+const members=[
+ ['นางสาวขวัญกมล จ๋วงพานิช','รองประธานคนที่ 1'],
+ ['นางสาวแพรพรรณราย ปานสรวง','รองประธานคนที่ 2'],
+ ['นางสาวยิ่งลักษณ์ สินคงป้อง','เลขานุการ'],
+ ['นางสาวรวิวัล ส่งศรี','ฝ่ายปฏิคมและสวัสดิการ'],
+ ['นางสาวกชพร อินทโชติ','ฝ่ายกิจการนักเรียนและรับเรื่องร้องทุกข์'],
+ ['นางสาวสุพิชญา พูลสาริกิจ','ฝ่ายประชาสัมพันธ์และภาพลักษณ์องค์กร'],
+ ['นางสาวภัทรานุช รสแดงชาติ','ฝ่ายงบประมาณและพัสดุ'],
+ ['นายธนาคม ราดำ','ฝ่ายกิจกรรมและนันทนาการ'],
+ ['นายฐนิต พุ่มพุทรา','ฝ่ายวิชาการและการประเมิน'],
+ ['นายณิชานน ป้อมวงศ์','ฝ่ายโสตทัศนูปกรณ์และเทคโนโลยีสารสนเทศ'],
+ ['นายธรรมปพน เสนานันท์','ฝ่ายอาคารสถานที่และสิ่งแวดล้อม']
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('members').innerHTML=members.map((m,i)=>`
+ <div class="m tilt reveal"><div class="photo"><img src="images/members/${i+1}.jpg" alt="${esc(m[0])}" onerror="this.replaceWith('รูปที่ ${i+1}')"></div>
+ <h4>${esc(m[0])}</h4><span class="role">${esc(m[1])}</span><p>${esc(msg)}</p></div>`).join('');
+
+// ===== ผลงาน จาก Supabase =====
+(async()=>{
+ const box=document.getElementById('worksList');
+ try{
+  const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await db.from('works').select('*').order('event_date',{ascending:false});
+  if(error)throw error;
+  box.innerHTML=data.length?data.map(w=>`<article class="w tilt reveal">${w.image_url?`<img src="${esc(w.image_url)}" alt="${esc(w.title)}" loading="lazy">`:''}
+   <time>${esc(w.event_date)}</time><h4>${esc(w.title)}</h4><p>${esc(w.description)}</p></article>`).join(''):'<p class="empty">ยังไม่มีผลงาน โปรดติดตามเร็วๆ นี้</p>';
+  watch();
+ }catch(e){box.innerHTML='<p class="empty">โหลดผลงานไม่สำเร็จ ตรวจสอบค่าใน config.js</p>';console.error(e)}
+})();
+
+watch();setTimeout(watch,1500);setTimeout(watch,4000);
+</script>
+</body>
+</html>
