@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>หลังบ้าน · สภานักเรียน โรงเรียนชัยนาทพิทยาคม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f5f8fd;--ink:#14213d;--mute:#6b7690;--navy:#1f3a5f;--gold:#c9a13b;--gold2:#f3dc95;--line:rgba(31,58,95,.1);--ok:#2e7d32;--warn:#b7791f;--bad:#c62828}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.7;font-weight:400;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px circle at 90% 0%,rgba(201,161,59,.16),transparent 60%),radial-gradient(700px circle at 0% 100%,rgba(61,107,179,.14),transparent 60%)}
+button,input,textarea{font:inherit}
+.ic{width:20px;height:20px;flex:none}
+.shine{background:linear-gradient(110deg,var(--navy) 25%,#4f7fc4 38%,var(--gold) 50%,#4f7fc4 62%,var(--navy) 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(245,248,253,.8));border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(31,58,95,.12),inset 0 1px 0 #fff}
+/* buttons */
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:.95rem}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.pri{color:#fff;background:linear-gradient(135deg,var(--navy),#3d6bb3);box-shadow:0 10px 22px rgba(31,58,95,.28)}
+.ok{color:#fff;background:linear-gradient(135deg,var(--ok),#43a047);box-shadow:0 10px 22px rgba(46,125,50,.25)}
+.ghost{background:#fff;color:var(--navy);border:1px solid rgba(31,58,95,.25)}
+.danger{background:#fff;color:var(--bad);border:1px solid rgba(198,40,40,.35)}
+.btn.sm{padding:7px 14px;font-size:.85rem;border-radius:10px}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(55px);opacity:.5;animation:float 9s ease-in-out infinite}
+.o1{width:300px;height:300px;background:#bcd2f5;left:10%;top:12%}.o2{width:240px;height:240px;background:var(--gold2);right:12%;bottom:12%;animation-delay:-4s}
+@keyframes float{50%{transform:translate(26px,-34px)}}
+.lg{position:relative;width:100%;max-width:400px;padding:38px 32px;text-align:center}
+.logo{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--navy),#3d6bb3);box-shadow:0 14px 30px rgba(31,58,95,.35),0 0 0 5px rgba(201,161,59,.2)}
+.lg h1{font-size:1.5rem;font-weight:700}.sub{color:var(--mute);font-size:.9rem;margin-bottom:10px}
+label{display:block;font-size:.9rem;font-weight:600;margin:16px 0 5px;text-align:left}
+input,textarea{width:100%;padding:11px 14px;border:1px solid rgba(31,58,95,.2);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,161,59,.2)}
+textarea{min-height:100px;resize:vertical}
+.lg .btn{width:100%;margin-top:22px}
+#lerr{color:var(--bad);min-height:1.6em;margin-top:10px;font-size:.9rem}
+.lg a{color:var(--mute);font-size:.88rem}
+/* layout */
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;padding:22px 16px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-right:1px solid var(--line);z-index:50}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 20px}
+.brand .logo{width:44px;height:44px;margin:0;font-size:1.2rem;border-radius:14px}
+.brand b{display:block;line-height:1.3}.brand small{color:var(--mute);font-size:.78rem}
+.nv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:0;background:none;color:var(--mute);font-weight:600;cursor:pointer;text-align:left;width:100%;transition:background .2s,color .2s;position:relative}
+.nv:hover{background:var(--soft);color:var(--navy)}
+.nv.on{background:linear-gradient(135deg,var(--navy),#3d6bb3);color:#fff;box-shadow:0 10px 22px rgba(31,58,95,.25)}
+.bd{margin-left:auto;background:var(--gold);color:#fff;font-size:.72rem;border-radius:20px;padding:1px 9px;min-width:22px;text-align:center}
+.bd:empty{display:none}
+.sp{flex:1}
+.main{margin-left:250px;padding:34px clamp(18px,4vw,44px) 60px;max-width:1100px}
+.view{display:none;animation:fade .5s}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.hd{margin-bottom:26px}.hd h2{font-size:1.7rem;font-weight:700}.hd p{color:var(--mute)}
+.tabbar{display:none}
+/* home */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:26px}
+.st{padding:22px;cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;gap:16px;align-items:center;text-align:left;border:1px solid var(--line);font:inherit;color:inherit}
+.st:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(31,58,95,.2)}
+.sic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
+.st b{display:block;font-size:2rem;line-height:1.1;font-weight:700}.st span{color:var(--mute);font-size:.88rem}
+.todo{padding:20px 24px;margin-bottom:26px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--gold)}
+.todo.clear{border-left-color:var(--ok)}
+h3.sec{font-size:1.1rem;font-weight:700;margin:6px 0 14px}
+/* items */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 18px;cursor:pointer;font-weight:600;color:var(--mute);font-size:.9rem}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{display:flex;flex-direction:column;gap:14px}
+.item{display:flex;gap:16px;padding:20px;transition:box-shadow .25s}
+.item:hover{box-shadow:0 22px 50px rgba(31,58,95,.18)}
+.item.new{border-left:4px solid var(--gold);background:linear-gradient(145deg,#fffdf4,#fff)}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;background:linear-gradient(135deg,#3d6bb3,var(--navy))}
+.ib{flex:1;min-width:0}
+.ih{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ih time{margin-left:auto;color:var(--mute);font-size:.82rem}
+.meta{color:var(--mute);font-size:.85rem}
+.txt{margin:10px 0 14px;white-space:pre-wrap;word-break:break-word;padding:12px 16px;background:var(--soft);border-radius:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.tg{font-size:.75rem;font-weight:600;border-radius:20px;padding:2px 12px;background:#eef2fa;color:var(--navy)}
+.tg.new{background:var(--gold);color:#fff}.tg.pub{background:#e6f4e7;color:var(--ok)}.tg.pen{background:#fdf2dc;color:var(--warn)}
+.empty{text-align:center;padding:50px 20px;color:var(--mute)}
+.empty b{display:block;font-size:1.05rem;color:var(--ink);margin-bottom:4px}
+/* works */
+.wk{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:start}
+.fm{padding:24px;position:sticky;top:20px}
+.fm h3{font-size:1.1rem;font-weight:700}
+.fm .btn{width:100%;margin-top:20px}
+#pv{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.wc{overflow:hidden;transition:transform .25s,box-shadow .25s}
+.wc:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(31,58,95,.2)}
+.wc img,.wc .ph{width:100%;aspect-ratio:16/10;object-fit:cover;background:linear-gradient(135deg,#e8eefa,#f8fafe);display:block}
+.wb{padding:14px 16px 16px}.wb time{color:#a07b1a;font-size:.8rem;font-weight:600}.wb h4{font-weight:700}
+.wb p{color:var(--mute);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+/* toast + dialog */
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:900;display:flex;flex-direction:column;gap:8px;align-items:center}
+.tt{background:var(--navy);color:#fff;padding:12px 22px;border-radius:30px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:fade .4s;font-weight:600}
+.tt.err{background:var(--bad)}
+.dlg{position:fixed;inset:0;z-index:800;display:none;align-items:center;justify-content:center;background:rgba(20,33,61,.5);backdrop-filter:blur(5px);padding:20px}
+.dlg.on{display:flex}
+.dbox{background:#fff;border-radius:20px;padding:28px;max-width:380px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:fade .3s}
+.dbox p{font-weight:600;margin-bottom:20px}.dact{display:flex;gap:12px;justify-content:center}
+@media(max-width:900px){
+ .side{display:none}.main{margin-left:0;padding:22px 16px 110px}
+ .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;padding:8px;gap:4px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(31,58,95,.25)}
+ .tabbar .nv{flex-direction:column;gap:2px;font-size:.72rem;padding:8px 4px;justify-content:center;align-items:center;text-align:center}
+ .tabbar .bd{position:absolute;top:2px;right:18%;margin:0;padding:0 6px}
+ .wk{grid-template-columns:1fr}.fm{position:static}
+ .item{padding:16px;gap:12px}.hd h2{font-size:1.4rem}
+ .mtop{display:flex!important}
+}
+.mtop{display:none;justify-content:flex-end;margin-bottom:6px;gap:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="dlg" id="dlg"><div class="dbox"><p id="dtxt"></p><div class="dact"><button class="btn ghost" id="dno">ยกเลิก</button><button class="btn danger" id="dyes">ลบ</button></div></div></div>
+
+<main class="login" id="login">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <form class="card lg" id="lf">
+    <div class="logo">ส</div>
+    <h1 class="shine">หลังบ้านสภานักเรียน</h1>
+    <p class="sub">โรงเรียนชัยนาทพิทยาคม</p>
+    <label for="u">ชื่อผู้ใช้</label><input id="u" autocomplete="username" required>
+    <label for="p">รหัสผ่าน</label><input id="p" type="password" autocomplete="current-password" required>
+    <button class="btn pri" id="lb" type="submit">เข้าสู่ระบบ</button>
+    <p id="lerr" role="alert"></p>
+    <a href="index.html">← กลับหน้าเว็บไซต์</a>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo">ส</div><div><b class="shine">สภานักเรียน</b><small>ระบบจัดการเว็บไซต์</small></div></div>
+    <div id="nv1"></div>
+    <div class="sp"></div>
+    <a class="nv" href="index.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>ดูหน้าเว็บไซต์</a>
+    <button class="nv" id="out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>ออกจากระบบ</button>
+  </aside>
+  <div class="main">
+    <div class="mtop"><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">ดูเว็บไซต์</a><button class="btn ghost sm" id="out2">ออกจากระบบ</button></div>
+
+    <section class="view" id="v-home"></section>
+
+    <section class="view" id="v-works">
+      <div class="hd"><h2 class="shine">ผลงาน</h2><p>เพิ่มผลงานของสภานักเรียน จะแสดงบนหน้าเว็บทันที</p></div>
+      <div class="wk">
+        <form class="card fm" id="wf">
+          <h3>เพิ่มผลงานใหม่</h3>
+          <label for="t">ชื่อผลงาน *</label><input id="t" required>
+          <label for="d">รายละเอียด</label><textarea id="d"></textarea>
+          <label for="dt">วันที่จัดกิจกรรม</label><input id="dt" type="date">
+          <label for="f">รูปภาพ</label><input id="f" type="file" accept="image/*">
+          <img id="pv" alt="ตัวอย่างรูป">
+          <button class="btn pri" id="wb" type="submit">บันทึกผลงาน</button>
+        </form>
+        <div id="wl"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-msgs">
+      <div class="hd"><h2 class="shine">ข้อความจากนักเรียน</h2><p>ข้อความที่ส่งมาจากฟอร์มติดต่อสภานักเรียน</p></div>
+      <div class="chips" id="cm"><button class="chip on" data-f="all">ทั้งหมด</button><button class="chip" data-f="new">ยังไม่อ่าน</button></div>
+      <div class="list" id="ml"></div>
+    </section>
+
+    <section class="view" id="v-hearts">
+      <div class="hd"><h2 class="shine">ความในใจถึงกรรมการ</h2><p>กด "อนุมัติ" เพื่อให้ข้อความขึ้นบนหน้าเว็บ (หน้าเว็บจะไม่แสดงชื่อผู้ส่ง แต่แอดมินเห็นชื่อได้)</p></div>
+      <div class="chips" id="ch"><button class="chip on" data-f="all">ทั้งหมด</button><button class="chip" data-f="pen">รออนุมัติ</button><button class="chip" data-f="pub">แสดงบนเว็บแล้ว</button></div>
+      <div class="list" id="hl"></div>
+    </section>
+  </div>
+  <nav class="tabbar card" id="nv2"></nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON={
+ home:I('<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'),
+ works:I('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'),
+ msgs:I('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'),
+ hearts:I('<path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/>')};
+const TABS=[['home','ภาพรวม'],['works','ผลงาน'],['msgs','ข้อความ'],['hearts','ความในใจ']];
+const TITLE={home:'ภาพรวม',works:'ผลงาน',msgs:'ข้อความ',hearts:'ความในใจ'};
+const S={works:[],msgs:[],hearts:[],fm:'all',fh:'all',tab:'home',err:{}};
+
+// ---------- ตัวช่วย ----------
+function toast(t,bad){const d=document.createElement('div');d.className='tt'+(bad?' err':'');d.textContent=t;$('toast').appendChild(d);setTimeout(()=>d.remove(),2800)}
+function ask(t,yes='ลบ'){return new Promise(r=>{$('dtxt').textContent=t;$('dyes').textContent=yes;$('dlg').classList.add('on');
+ const f=v=>{$('dlg').classList.remove('on');$('dyes').onclick=$('dno').onclick=null;r(v)};$('dyes').onclick=()=>f(true);$('dno').onclick=()=>f(false)})}
+const ago=d=>{const t=new Date(d),s=(Date.now()-t)/1000;
+ if(s<60)return'เมื่อสักครู่';if(s<3600)return Math.floor(s/60)+' นาทีที่แล้ว';if(s<86400)return Math.floor(s/3600)+' ชั่วโมงที่แล้ว';if(s<604800)return Math.floor(s/86400)+' วันที่แล้ว';
+ return t.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})};
+const ini=n=>esc((String(n||'?').replace(/^(นางสาว|นาย|นาง|เด็กหญิง|เด็กชาย|ด\.ช\.|ด\.ญ\.)/,'').trim()[0])||'?');
+const empty=(a,b)=>`<div class="empty card"><b>${a}</b>${b}</div>`;
+
+// ---------- เข้าสู่ระบบ ----------
+$('lf').onsubmit=async e=>{
+ e.preventDefault();$('lb').disabled=true;$('lerr').textContent='';
+ const {error}=await db.auth.signInWithPassword({email:$('u').value.trim()+'@sapa.local',password:$('p').value});
+ $('lb').disabled=false;
+ if(error)$('lerr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';else boot();
+};
+async function logout(){await db.auth.signOut();boot()}
+$('out').onclick=$('out2').onclick=logout;
+async function boot(){
+ const {data:{session}}=await db.auth.getSession();
+ $('login').hidden=!!session;$('app').hidden=!session;
+ if(session){buildNav();go(S.tab);loadAll()}
+}
+
+// ---------- เมนู ----------
+function buildNav(){
+ const h=TABS.map(([k,l])=>`<button class="nv" data-t="${k}">${ICON[k]}<span>${l}</span><span class="bd" id="bd-${k}"></span></button>`).join('');
+ $('nv1').innerHTML=h;$('nv2').innerHTML=h;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)});
+function go(t){
+ S.tab=t;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
+ document.querySelectorAll('.nv[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ scrollTo(0,0);
+}
+
+// ---------- โหลดข้อมูล ----------
+async function loadAll(){
+ const [w,m,h]=await Promise.all([
+  db.from('works').select('*').order('event_date',{ascending:false}),
+  db.from('messages').select('*').order('created_at',{ascending:false}),
+  db.from('heart_messages').select('*').order('created_at',{ascending:false})]);
+ S.works=w.data||[];S.msgs=m.data||[];S.hearts=h.data||[];S.err={m:!!m.error,h:!!h.error};
+ render();
+}
+function render(){
+ const nm=S.msgs.filter(x=>!x.is_read).length,nh=S.hearts.filter(x=>!x.is_read).length;
+ [['msgs',nm],['hearts',nh]].forEach(([k,n])=>document.querySelectorAll('#bd-'+k).forEach(b=>b.textContent=n||''));
+ renderHome();renderWorks();renderMsgs();renderHearts();
+}
+
+// ---------- ภาพรวม ----------
+function renderHome(){
+ const nm=S.msgs.filter(x=>!x.is_read).length,pen=S.hearts.filter(x=>!x.is_public).length,pub=S.hearts.filter(x=>x.is_public).length;
+ const card=(t,n,l,g,ic)=>`<button class="card st" data-t="${t}"><div class="sic" style="background:${g}">${ic}</div><div><b>${n}</b><span>${l}</span></div></button>`;
+ const feed=[...S.msgs.map(x=>({...x,k:'ข้อความ',t:'msgs',to:'ถึงสภานักเรียน'})),...S.hearts.map(x=>({...x,k:'ความในใจ',t:'hearts',to:'ถึง '+x.member_name}))]
+  .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,6);
+ $('v-home').innerHTML=`
+ <div class="hd"><h2 class="shine">สวัสดี แอดมิน</h2><p>ดูภาพรวมของเว็บไซต์สภานักเรียนได้ที่นี่ และกดการ์ดเพื่อเข้าไปจัดการ</p></div>
+ <div class="stats">
+  ${card('works',S.works.length,'ผลงานทั้งหมด','linear-gradient(135deg,#3d6bb3,#1f3a5f)',ICON.works)}
+  ${card('msgs',nm,'ข้อความใหม่','linear-gradient(135deg,#e0b84e,#b8913a)',ICON.msgs)}
+  ${card('hearts',pen,'ความในใจรออนุมัติ','linear-gradient(135deg,#ef8a62,#c4542b)',ICON.hearts)}
+  ${card('hearts',pub,'ความในใจที่แสดงบนเว็บ','linear-gradient(135deg,#43a047,#2e7d32)',ICON.hearts)}
+ </div>
+ ${pen||nm?`<div class="card todo"><div><b>มีงานที่รอคุณอยู่</b><br><span style="color:var(--mute)">${nm?`ข้อความใหม่ ${nm} ข้อความ`:''}${nm&&pen?' · ':''}${pen?`ความในใจรออนุมัติ ${pen} ข้อความ`:''}</span></div><button class="btn pri" data-t="${pen?'hearts':'msgs'}">ไปจัดการเลย</button></div>`
+ :`<div class="card todo clear"><div><b>ไม่มีงานค้าง</b><br><span style="color:var(--mute)">ทุกข้อความถูกจัดการเรียบร้อยแล้ว</span></div></div>`}
+ <h3 class="sec">ล่าสุด</h3>
+ ${feed.length?`<div class="list">${feed.map(x=>`<div class="card item ${x.is_read?'':'new'}" data-t="${x.t}" style="cursor:pointer"><div class="av">${ini(x.sender_name||x.name)}</div><div class="ib"><div class="ih"><b>${esc(x.sender_name||x.name)}</b><span class="tg">${x.k}</span><span class="meta">${esc(x.to)}</span><time>${ago(x.created_at)}</time></div><p class="meta" style="margin-top:4px">${esc(x.message.slice(0,90))}${x.message.length>90?'…':''}</p></div></div>`).join('')}</div>`
+ :empty('ยังไม่มีข้อความ','เมื่อมีคนส่งข้อความหรือความในใจ จะแสดงที่นี่')}`;
+}
+
+// ---------- ผลงาน ----------
+function renderWorks(){
+ $('wl').innerHTML=S.works.length?`<div class="wg">${S.works.map(w=>`<article class="card wc">${w.image_url?`<img src="${esc(w.image_url)}" alt="" loading="lazy">`:'<div class="ph"></div>'}<div class="wb"><time>${w.event_date?new Date(w.event_date+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):''}</time><h4>${esc(w.title)}</h4><p>${esc(w.description)}</p><button class="btn danger sm" data-act="dw" data-id="${w.id}" data-img="${esc(w.image_url||'')}">ลบ</button></div></article>`).join('')}</div>`
+ :empty('ยังไม่มีผลงาน','เพิ่มผลงานแรกได้จากฟอร์มด้านข้าง');
+}
+$('f').onchange=e=>{const f=e.target.files[0],p=$('pv');if(f){p.src=URL.createObjectURL(f);p.style.display='block'}else p.style.display='none'};
+$('wf').onsubmit=async e=>{
+ e.preventDefault();const b=$('wb');b.disabled=true;b.textContent='กำลังบันทึก…';
+ try{
+  let image_url=null;const file=$('f').files[0];
+  if(file){
+   const path=Date.now()+'-'+file.name.replace(/[^\w.-]/g,'_');
+   const {error}=await db.storage.from('works').upload(path,file);if(error)throw error;
+   image_url=db.storage.from('works').getPublicUrl(path).data.publicUrl;
+  }
+  const {error}=await db.from('works').insert({title:$('t').value.trim(),description:$('d').value,event_date:$('dt').value||undefined,image_url});
+  if(error)throw error;
+  $('wf').reset();$('pv').style.display='none';toast('บันทึกผลงานแล้ว');await loadAll();
+ }catch(err){toast('บันทึกไม่สำเร็จ: '+(err.message||''),true)}
+ b.disabled=false;b.textContent='บันทึกผลงาน';
+};
+$('wl').onclick=async e=>{
+ const b=e.target.closest('[data-act="dw"]');if(!b||!await ask('ลบผลงานนี้ใช่ไหม?'))return;
+ if(b.dataset.img){try{await db.storage.from('works').remove([decodeURIComponent(b.dataset.img.split('/works/')[1])])}catch(_){}}
+ const {error}=await db.from('works').delete().eq('id',b.dataset.id);
+ error?toast('ลบไม่สำเร็จ',true):toast('ลบแล้ว');loadAll();
+};
+
+// ---------- ข้อความ ----------
+function renderMsgs(){
+ if(S.err.m){$('ml').innerHTML=empty('ยังเปิดใช้งานส่วนนี้ไม่ได้','ให้รันไฟล์ schema-messages.sql ใน Supabase ก่อน');return}
+ const L=S.msgs.filter(x=>S.fm==='all'||!x.is_read);
+ $('ml').innerHTML=L.length?L.map(m=>`<article class="card item ${m.is_read?'':'new'}"><div class="av">${ini(m.name)}</div><div class="ib">
+  <div class="ih"><b>${esc(m.name)}</b><span class="tg">${esc(m.category||'ทั่วไป')}</span>${m.is_read?'':'<span class="tg new">ใหม่</span>'}<time>${ago(m.created_at)}</time></div>
+  <div class="meta">${esc(m.class_room||'ไม่ระบุชั้น')} · ติดต่อกลับ: ${esc(m.contact||'ไม่ระบุ')}</div>
+  <p class="txt">${esc(m.message)}</p>
+  <div class="acts"><button class="btn ${m.is_read?'ghost':'pri'} sm" data-act="mr" data-id="${m.id}" data-v="${m.is_read?0:1}">${m.is_read?'ทำเครื่องหมายว่ายังไม่อ่าน':'อ่านแล้ว'}</button><button class="btn danger sm" data-act="md" data-id="${m.id}">ลบ</button></div></div></article>`).join('')
+ :empty(S.fm==='new'?'ไม่มีข้อความที่ยังไม่อ่าน':'ยังไม่มีข้อความ','เมื่อมีคนส่งข้อความจากหน้าเว็บ จะแสดงที่นี่');
+}
+$('cm').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.fm=c.dataset.f;document.querySelectorAll('#cm .chip').forEach(x=>x.classList.toggle('on',x===c));renderMsgs()};
+$('ml').onclick=async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const t=db.from('messages');
+ if(b.dataset.act==='mr')await t.update({is_read:b.dataset.v==='1'}).eq('id',b.dataset.id);
+ else{if(!await ask('ลบข้อความนี้ใช่ไหม?'))return;await t.delete().eq('id',b.dataset.id);toast('ลบแล้ว')}
+ loadAll();
+};
+
+// ---------- ความในใจ ----------
+function renderHearts(){
+ if(S.err.h){$('hl').innerHTML=empty('ยังเปิดใช้งานส่วนนี้ไม่ได้','ให้รันไฟล์ schema-hearts.sql ใน Supabase ก่อน');return}
+ const L=S.hearts.filter(x=>S.fh==='all'||(S.fh==='pub'?x.is_public:!x.is_public));
+ $('hl').innerHTML=L.length?L.map(m=>`<article class="card item ${m.is_read?'':'new'}"><div class="av">${ini(m.sender_name)}</div><div class="ib">
+  <div class="ih"><b>ถึง ${esc(m.member_name)}</b>${m.is_public?'<span class="tg pub">แสดงบนเว็บ</span>':'<span class="tg pen">รออนุมัติ</span>'}${m.is_read?'':'<span class="tg new">ใหม่</span>'}<time>${ago(m.created_at)}</time></div>
+  <div class="meta">ส่งโดย ${esc(m.sender_name)} · ${esc(m.class_room||'ไม่ระบุชั้น')} (ชื่อนี้ไม่แสดงบนเว็บ)</div>
+  <p class="txt">${esc(m.message)}</p>
+  <div class="acts">${m.is_public?`<button class="btn ghost sm" data-act="hp" data-id="${m.id}" data-v="0">ซ่อนจากเว็บ</button>`:`<button class="btn ok sm" data-act="hp" data-id="${m.id}" data-v="1">อนุมัติให้แสดงบนเว็บ</button>`}<button class="btn ghost sm" data-act="hr" data-id="${m.id}" data-v="${m.is_read?0:1}">${m.is_read?'ยังไม่อ่าน':'อ่านแล้ว'}</button><button class="btn danger sm" data-act="hd" data-id="${m.id}">ลบ</button></div></div></article>`).join('')
+ :empty(S.fh==='all'?'ยังไม่มีความในใจ':'ไม่มีรายการในหมวดนี้','เมื่อมีคนเขียนถึงกรรมการ จะแสดงที่นี่');
+}
+$('ch').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.fh=c.dataset.f;document.querySelectorAll('#ch .chip').forEach(x=>x.classList.toggle('on',x===c));renderHearts()};
+$('hl').onclick=async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const t=db.from('heart_messages'),id=b.dataset.id;let r;
+ if(b.dataset.act==='hp'){r=await t.update({is_public:b.dataset.v==='1',is_read:true}).eq('id',id);if(!r.error)toast(b.dataset.v==='1'?'อนุมัติแล้ว ข้อความขึ้นบนเว็บ':'ซ่อนจากเว็บแล้ว')}
+ else if(b.dataset.act==='hr')r=await t.update({is_read:b.dataset.v==='1'}).eq('id',id);
+ else{if(!await ask('ลบความในใจนี้ใช่ไหม?'))return;r=await t.delete().eq('id',id);if(!r.error)toast('ลบแล้ว')}
+ if(r&&r.error)toast('ทำรายการไม่สำเร็จ',true);
+ loadAll();
+};
+
+boot();
+</script>
+</body>
+</html>

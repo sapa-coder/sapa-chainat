@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สภานักเรียน โรงเรียนชัยนาทพิทยาคม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f5f8fd;--ink:#14213d;--mute:#6b7690;--navy:#1f3a5f;--gold:#c9a13b;--gold2:#f3dc95}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-weight:300;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(201,161,59,.13),transparent 60%)}
+section,footer,nav{position:relative;z-index:1}
+section{padding:110px 24px}
+.wrap{max-width:1080px;margin:auto}
+.shine{background:linear-gradient(110deg,var(--navy) 25%,#4f7fc4 38%,var(--gold) 50%,#4f7fc4 62%,var(--navy) 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+h2{font-weight:700;font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:48px;text-align:center}
+h2::after{content:"";display:block;width:64px;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--gold));z-index:400;box-shadow:0 0 10px var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:28px;padding:14px;backdrop-filter:blur(14px);background:rgba(255,255,255,.75);border-bottom:1px solid rgba(31,58,95,.08);box-shadow:0 8px 30px rgba(31,58,95,.08);z-index:100;font-size:.9rem;overflow-x:auto;white-space:nowrap;justify-content:safe center;transform:translateY(-100%);transition:transform .5s}
+nav.on{transform:none}
+nav a{color:var(--mute);text-decoration:none;position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--gold);transition:width .3s}
+nav a:hover{color:var(--navy)}nav a:hover::after{width:100%}
+/* custom cursor */
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:500;transition:width .25s,height .25s,margin .25s,background .25s;opacity:0}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(201,161,59,.14)}
+@media(hover:none){#cur{display:none}}
+/* splash */
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#fff,#eaf0fa 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;cursor:pointer;transition:opacity 1s,visibility 1s,transform 1s;text-align:center;padding:24px;overflow:hidden}
+#splash.hide{opacity:0;visibility:hidden;transform:scale(1.12)}
+#splash h1{font-weight:700;font-size:clamp(2.2rem,7vw,4.6rem);letter-spacing:.03em;filter:drop-shadow(0 8px 18px rgba(31,58,95,.18))}
+#splash p{margin-top:28px;font-size:.9rem;color:var(--mute);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:float 9s ease-in-out infinite}
+.o1{width:320px;height:320px;background:#bcd2f5;left:8%;top:12%}.o2{width:260px;height:260px;background:var(--gold2);right:10%;bottom:10%;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,-40px)}}
+/* hero cover */
+#hero{height:100vh;min-height:520px;padding:0;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;background:var(--g)}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1.12)}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.25),rgba(10,20,40,.1) 40%,rgba(10,20,40,.7));z-index:2;pointer-events:none}
+.hc{position:absolute;z-index:3;left:0;right:0;bottom:14%;text-align:center;color:#fff;padding:0 24px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hc small{letter-spacing:.3em;font-size:.85rem;opacity:.9}
+.hc h1{font-size:clamp(2rem,6vw,4rem);font-weight:700;line-height:1.3;margin:8px 0}
+.hc span{font-size:1.05rem;opacity:.92}
+.arr{position:absolute;z-index:4;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-size:1.3rem;cursor:pointer;transition:background .3s,transform .3s}
+.arr:hover{background:rgba(255,255,255,.4);transform:scale(1.1)}
+#pv{left:20px}#nx{right:20px}
+.dots{position:absolute;z-index:4;bottom:5%;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.dots b{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.4);cursor:pointer;overflow:hidden;position:relative}
+.dots b.on::after{content:"";position:absolute;inset:0;background:var(--gold2);transform-origin:left;animation:fill 5.5s linear}
+@keyframes fill{from{transform:scaleX(0)}}
+.fl{position:absolute;z-index:3;border-radius:50%;background:rgba(255,255,255,.14);animation:float 8s ease-in-out infinite;pointer-events:none}
+/* stats */
+#stats{padding:56px 24px;background:var(--soft);color:var(--ink);border-bottom:1px solid rgba(31,58,95,.08)}
+.st{display:flex;justify-content:center;gap:clamp(24px,8vw,100px);flex-wrap:wrap;text-align:center}
+.st b{display:block;font-size:2.6rem;font-weight:700;background:linear-gradient(135deg,var(--navy),#3d6bb3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st span{font-size:.9rem;color:var(--mute)}
+/* silhouette */
+#next{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 35%,rgba(201,161,59,.22),transparent 55%),linear-gradient(var(--bg),var(--soft))}
+#next svg{width:min(230px,52vw);margin-bottom:36px;fill:url(#sg);filter:drop-shadow(0 18px 24px rgba(31,58,95,.35));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+#next h2{margin:0;font-size:clamp(1.5rem,5vw,2.8rem)}#next h2::after{display:none}
+.hint{margin-top:40px;color:var(--mute);font-size:.85rem;animation:bob 2.4s infinite}
+/* glass */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(245,248,253,.75));border:1px solid rgba(31,58,95,.1);box-shadow:0 22px 55px rgba(31,58,95,.16),inset 0 1px 0 #fff;border-radius:18px;position:relative;overflow:hidden}
+.glass::after,.photo::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,240,180,.55),transparent);transform:skewX(-20deg);transition:left .9s;pointer-events:none}
+.glass:hover::after,.photo:hover::after{left:140%}
+.tilt{transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.tilt:hover{box-shadow:0 32px 70px rgba(31,58,95,.28),0 0 40px rgba(201,161,59,.25)}
+.photo{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#e8eefa,#f8fafe);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.85rem;border:2px solid #fff;outline:1px solid rgba(201,161,59,.5);box-shadow:0 14px 30px rgba(31,58,95,.22)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.photo:hover img{transform:scale(1.07)}
+.pres{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:56px;align-items:center;padding:40px}
+.pres .photo{box-shadow:0 0 0 6px rgba(201,161,59,.16),0 25px 55px rgba(31,58,95,.3)}
+.role{color:#a07b1a;font-weight:600}
+.pres h3{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:6px 0 22px}
+.quote{color:#46526e;padding-left:22px;border-left:3px solid var(--gold);font-size:1.05rem}
+#team{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.m{padding:16px}
+.m .photo{aspect-ratio:1;margin-bottom:16px}
+.m h4{font-weight:600;font-size:1.02rem}
+.m .role{font-size:.85rem;line-height:1.5;display:block;margin:2px 0 8px}
+.m p{font-size:.82rem;color:var(--mute);line-height:1.6}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px}
+.w{padding:14px}
+.w img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.w time{font-size:.8rem;color:#a07b1a}
+.w h4{font-weight:600;margin:2px 0}.w p{font-size:.9rem;color:#46526e}
+.empty{color:var(--mute);text-align:center;grid-column:1/-1}
+footer{padding:40px 24px;text-align:center;font-size:.85rem;color:var(--mute);border-top:1px solid rgba(31,58,95,.1);background:var(--soft)}
+footer a{color:inherit}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(145deg,var(--navy),#3d6bb3);color:#fff;font-size:1.2rem;cursor:pointer;z-index:150;box-shadow:0 10px 24px rgba(31,58,95,.4);opacity:0;transform:translateY(20px);transition:.4s}
+#top.on{opacity:1;transform:none}#top:hover{transform:translateY(-4px)}
+/* marquee */
+.mq{overflow:hidden;background:var(--bg);border-bottom:1px solid rgba(31,58,95,.08);padding:16px 0}
+.mt{display:flex;width:max-content;gap:48px;animation:mq 30s linear infinite;font-weight:600;color:var(--navy);letter-spacing:.04em}
+.mt span::after{content:"✦";color:var(--gold);margin-left:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+#about,#timeline{background:var(--soft)}
+.lead{max-width:680px;margin:-20px auto 48px;text-align:center;color:#46526e}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.ab{padding:36px 28px;text-align:center}
+.ab i{font-style:normal;font-size:2.6rem;font-weight:700;display:block;line-height:1.2}
+.ab h4{font-weight:600;margin:6px 0}.ab p{color:var(--mute);font-size:.92rem}
+.org{display:flex;flex-direction:column;align-items:center}
+.tier{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;position:relative;padding-top:32px;max-width:900px}
+.tier:first-child{padding-top:0}
+.tier:not(:first-child)::before{content:"";position:absolute;top:0;left:50%;height:32px;width:2px;background:linear-gradient(var(--gold),rgba(201,161,59,.25))}
+.nd{padding:12px 20px;border-radius:14px;font-size:.9rem;text-align:center;line-height:1.5}
+.nd.top{background:linear-gradient(135deg,var(--navy),#3d6bb3);color:#fff;font-weight:600;padding:16px 34px;border:0;font-size:1rem}
+.nd.mid{border-color:rgba(201,161,59,.6);font-weight:600}
+.tl{position:relative;max-width:720px;margin:auto;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--navy))}
+.ti{position:relative;margin-bottom:22px}
+.ti::before{content:"";position:absolute;left:-33px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(201,161,59,.25)}
+.tc{padding:18px 22px}
+.tc time{color:#a07b1a;font-size:.85rem;font-weight:600}.tc h4{font-weight:600}.tc p{font-size:.9rem;color:#46526e}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.ct{padding:30px 22px;text-align:center}
+.ct b{display:block;font-weight:600;margin-bottom:4px}.ct span{color:var(--mute);font-size:.9rem}
+.lg{display:block;height:110px;margin:-20px auto 28px;filter:drop-shadow(0 8px 14px rgba(31,58,95,.25))}
+.nd.nv{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:12px 28px;box-shadow:0 10px 24px rgba(31,58,95,.28)}
+.cols{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:24px;width:100%;max-width:1060px;margin-top:32px;align-items:start}
+.col h5{text-align:center;padding:12px;border-radius:10px;background:linear-gradient(135deg,var(--navy),#3d6bb3);color:#fff;font-weight:600;font-size:.92rem;line-height:1.5;margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.col>.nd.top{display:block;margin:0 auto 14px;max-width:340px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vpc .stack{border-left:2px solid rgba(201,161,59,.55);padding-left:10px;margin:10px 0 0 14px}
+.nd.sm{font-size:.82rem;padding:9px 12px}
+@media(max-width:900px){.cols,.two{grid-template-columns:1fr}}
+.fm{max-width:640px;margin:44px auto 0;padding:34px}
+.fm h3{font-weight:700;font-size:1.3rem;margin-bottom:4px}
+.fm .sub{color:var(--mute);font-size:.9rem;margin-bottom:8px}
+.fm label{display:block;font-size:.9rem;margin:16px 0 5px;font-weight:600}
+.fm input,.fm select,.fm textarea{width:100%;font:inherit;padding:11px 14px;border:1px solid rgba(31,58,95,.2);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,161,59,.2)}
+.fm textarea{min-height:130px;resize:vertical}
+.fm .two2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm button{margin-top:22px;width:100%;font:inherit;font-weight:700;color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;background:linear-gradient(135deg,var(--navy),#3d6bb3);box-shadow:0 12px 26px rgba(31,58,95,.3);transition:transform .25s,box-shadow .25s}
+.fm button:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(31,58,95,.38)}
+.fm button:disabled{opacity:.6;cursor:wait}
+#fmStatus{margin-top:14px;font-size:.92rem;text-align:center;min-height:1.6em;color:#a07b1a;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:560px){.fm .two2{grid-template-columns:1fr}.fm{padding:22px}}
+#about,#hearts,#contact{background:var(--soft)}#timeline{background:var(--bg)}footer{background:var(--bg)}
+#cur{z-index:700}
+.m{cursor:pointer}
+.hint2{display:inline-block;margin-top:8px;font-size:.82rem;font-weight:600;color:#a07b1a;transition:transform .3s}
+.m:hover .hint2{transform:translateX(6px)}
+.hb{margin-top:18px;font:inherit;font-weight:600;color:#fff;border:0;border-radius:30px;padding:10px 24px;cursor:pointer;background:linear-gradient(135deg,var(--navy),#3d6bb3);box-shadow:0 10px 22px rgba(31,58,95,.3);transition:transform .25s}
+.hb:hover{transform:translateY(-3px)}
+.hwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.hw{padding:22px}
+.hw small{color:#a07b1a;font-weight:600}
+.hw p{margin:6px 0 10px;color:#2d3856}
+.hw span{font-size:.8rem;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;background:rgba(20,33,61,.55);backdrop-filter:blur(6px);padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;max-width:720px;width:100%;max-height:90vh;overflow:auto;border-radius:20px;padding:28px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.mbox .x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:2rem;line-height:1;color:var(--mute);cursor:pointer}
+.mh{display:flex;gap:20px;align-items:center;margin-bottom:16px}
+.mp{width:110px;flex:none;aspect-ratio:1}
+.mh h3{font-size:1.4rem;font-weight:700}
+.sec{font-weight:700;margin:26px 0 8px}
+.mbox .hm{border-left:3px solid var(--gold);padding:6px 14px;margin-bottom:10px;background:var(--soft);border-radius:0 10px 10px 0}
+.mbox .hm span{font-size:.8rem;color:var(--mute)}
+.mbox label{display:block;font-size:.9rem;margin:12px 0 4px;font-weight:600}
+.mbox label small{font-weight:300;color:var(--mute)}
+.mbox input,.mbox textarea{width:100%;font:inherit;padding:10px 14px;border:1px solid rgba(31,58,95,.2);border-radius:10px}
+.mbox input:focus,.mbox textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,161,59,.2)}
+.mbox textarea{min-height:110px;resize:vertical}
+.mbox form button{margin-top:18px;width:100%;font:inherit;font-weight:700;color:#fff;border:0;border-radius:12px;padding:13px;cursor:pointer;background:linear-gradient(135deg,var(--navy),#3d6bb3)}
+.mbox form button:disabled{opacity:.6}
+.mbox .st{margin-top:12px;text-align:center;font-weight:600;color:#a07b1a;min-height:1.5em}
+@media(max-width:560px){.mh{flex-direction:column;text-align:center}.mbox{padding:22px 18px}}
+#days{position:relative;overflow:hidden;padding:110px 24px;background:linear-gradient(135deg,#0c1d3d,#1f3a5f 55%,#2f5a96);color:#fff;text-align:center}
+#days::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%)}
+.dorb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 10s ease-in-out infinite;pointer-events:none}
+.dorb.a{width:340px;height:340px;background:#c9a13b;left:-80px;top:-60px}.dorb.b{width:380px;height:380px;background:#3d6bb3;right:-100px;bottom:-120px;animation-delay:-5s}
+.ring{position:absolute;left:50%;top:50%;width:min(820px,140vw);transform:translate(-50%,-50%);animation:spin 70s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.tw{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px 3px rgba(243,220,149,.8);animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.15;transform:scale(.5)}}
+.dwrap{position:relative;z-index:2;max-width:900px;margin:auto}
+.dcap{color:var(--gold2);letter-spacing:.14em;font-size:.95rem}
+.dcap i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5ee27a;margin-right:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,226,122,.7)}70%,100%{box-shadow:0 0 0 14px rgba(94,226,122,0)}}
+.dn{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin:26px 0 8px}
+.dg{position:relative;width:clamp(58px,17vw,124px);height:clamp(84px,24vw,176px);border-radius:16px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 50%,rgba(0,0,0,.2) 50%,rgba(255,255,255,.07));border:1px solid rgba(243,220,149,.5);box-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.dg::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.14)}
+.dg::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,240,180,.38),transparent);transform:skewX(-20deg);animation:sweep 5s infinite}
+@keyframes sweep{55%,100%{left:150%}}
+.dg b{font-size:clamp(3.2rem,13vw,7.4rem);font-weight:700;line-height:1;background:linear-gradient(180deg,#fff6cf,#f3dc95 42%,#c9a13b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.du{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:600;letter-spacing:.3em;padding-left:.3em}
+.dchips{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.cp{min-width:150px;padding:14px 24px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);transition:transform .3s,background .3s}
+.cp:hover{transform:translateY(-5px);background:rgba(255,255,255,.14)}
+.cp b{display:block;font-size:1.6rem;color:var(--gold2);line-height:1.4}.cp span{font-size:.85rem;opacity:.85}
+.since{display:inline-block;margin-top:30px;padding:7px 22px;border-radius:30px;border:1px solid rgba(243,220,149,.55);background:rgba(243,220,149,.1);font-size:.9rem;color:var(--gold2);font-weight:600}
+.today{margin-top:12px;font-size:.88rem;opacity:.75}
+.reveal{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+.reveal.in.tilt{transition:transform .25s ease-out,box-shadow .3s}
+.grid .reveal:nth-child(3n+2){transition-delay:.12s}.grid .reveal:nth-child(3n){transition-delay:.24s}
+@media(max-width:760px){.pres{grid-template-columns:1fr;gap:28px;padding:22px}section{padding:80px 18px}nav{gap:16px;font-size:.8rem}.arr{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="cur"></div>
+<nav id="nav"><a href="#president">ประธาน</a><a href="#about">เกี่ยวกับเรา</a><a href="#structure">โครงสร้าง</a><a href="#team">คณะกรรมการ</a><a href="#works">ผลงาน</a><a href="#hearts">ความในใจ</a><a href="#timeline">กิจกรรม</a><a href="#contact">ติดต่อ</a></nav>
+
+<div id="splash" role="button" tabindex="0" aria-label="เข้าสู่เว็บไซต์">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <h1 class="shine">Coming soon แล้วเจอกัน…..</h1>
+  <p>แตะเพื่อเข้าสู่เว็บไซต์</p>
+</div>
+
+<section id="hero" aria-label="ภาพปก">
+  <div class="slide on" style="--g:linear-gradient(135deg,#1f3a5f,#4a73b8)"><img src="images/cover1.jpg" alt="" onerror="this.remove()"></div>
+  <div class="slide" style="--g:linear-gradient(135deg,#7a5c14,#e2c36a)"><img src="images/cover2.jpg" alt="" onerror="this.remove()"></div>
+  <div class="slide" style="--g:linear-gradient(135deg,#2b5d8a,#8fc0e6)"><img src="images/cover3.jpg" alt="" onerror="this.remove()"></div>
+  <i class="fl" style="width:120px;height:120px;left:8%;top:18%"></i><i class="fl" style="width:70px;height:70px;right:12%;top:30%;animation-delay:-3s"></i><i class="fl" style="width:180px;height:180px;right:22%;bottom:12%;animation-delay:-5s"></i>
+  <div class="hc" id="hc"><small>STUDENT COUNCIL · 2569</small><h1>สภานักเรียน</h1><span>โรงเรียนชัยนาทพิทยาคม</span></div>
+  <button class="arr" id="pv" aria-label="ก่อนหน้า">‹</button><button class="arr" id="nx" aria-label="ถัดไป">›</button>
+  <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
+</section>
+
+<div id="stats"><div class="st">
+  <div><b data-to="2569">0</b><span>ปีการศึกษา</span></div>
+  <div><b data-to="12">0</b><span>คณะกรรมการ</span></div>
+  <div><b id="wc" data-to="0">0</b><span>ผลงาน</span></div>
+</div></div>
+
+<section id="days">
+  <i class="dorb a"></i><i class="dorb b"></i>
+  <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(243,220,149,.4)" stroke-width="2" stroke-dasharray="3 12"/><circle cx="200" cy="200" r="158" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5" stroke-dasharray="46 22"/></svg>
+  <i class="tw" style="left:12%;top:22%"></i><i class="tw" style="left:86%;top:30%;animation-delay:-1s"></i><i class="tw" style="left:24%;top:78%;animation-delay:-2s"></i><i class="tw" style="left:72%;top:84%;animation-delay:-.5s"></i><i class="tw" style="left:50%;top:10%;animation-delay:-1.6s"></i>
+  <div class="dwrap reveal">
+    <div class="dcap"><i></i>ปีการศึกษา 2569 · ทำงานมาแล้ว</div>
+    <div class="dn" id="dn"></div>
+    <div class="du">วัน</div>
+    <div class="dchips">
+      <div class="cp"><b id="dw">0</b><span>สัปดาห์</span></div>
+      <div class="cp"><b id="dm">0</b><span>เดือน</span></div>
+      <div class="cp"><b id="dh">0</b><span>ชั่วโมง</span></div>
+    </div>
+    <span class="since">นับตั้งแต่วันที่ 5 กุมภาพันธ์ 2569</span>
+    <p class="today" id="dtoday"></p>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mt"><span>ฟังเสียงนักเรียน</span><span>สร้างสรรค์กิจกรรม</span><span>โรงเรียนน่าอยู่</span><span>โปร่งใสและตรวจสอบได้</span><span>ฟังเสียงนักเรียน</span><span>สร้างสรรค์กิจกรรม</span><span>โรงเรียนน่าอยู่</span><span>โปร่งใสและตรวจสอบได้</span></div></div>
+
+<section id="next">
+  <svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6bb3"/><stop offset="1" stop-color="#14213d"/></linearGradient></defs><circle cx="50" cy="26" r="20"/><path d="M10 130V88c0-18 14-30 40-30s40 12 40 30v42z"/></svg>
+  <h2 class="shine">ประธานนักเรียนคนต่อไปอาจจะเป็นคุณ</h2>
+  <div class="hint">เลื่อนลง ↓</div>
+</section>
+
+<section id="president"><div class="wrap">
+  <h2 class="reveal"><span class="shine">ประธานสภานักเรียน ปีการศึกษา 2569</span></h2>
+  <div class="pres glass reveal">
+    <div class="photo"><img src="images/president.jpg" alt="นางสาวสุฐิตา ประเสริฐดี" onerror="this.replaceWith('ใส่รูปที่ images/president.jpg')"></div>
+    <div>
+      <span class="role">ประธานสภานักเรียน โรงเรียนชัยนาทพิทยาคม</span>
+      <h3>นางสาวสุฐิตา ประเสริฐดี</h3>
+      <p class="quote">ขอบคุณทุกคนที่ไว้วางใจและเดินไปด้วยกันตลอดปีการศึกษานี้ ทุกกิจกรรมและทุกเสียงของนักเรียนมีความหมายกับเราเสมอ ขอฝากโรงเรียนของเราไว้กับรุ่นต่อไป (ข้อความตัวอย่าง)</p>
+      <button class="hb" data-i="0">ส่งความในใจถึงประธาน →</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2 class="reveal"><span class="shine">เกี่ยวกับสภานักเรียน</span></h2>
+  <p class="lead reveal">สภานักเรียนคือตัวแทนของนักเรียนทุกคน ทำหน้าที่ส่งเสียงถึงโรงเรียน จัดกิจกรรม และดูแลความเป็นอยู่ที่ดีของเพื่อนๆ (ข้อความตัวอย่าง)</p>
+  <div class="about">
+    <div class="ab glass tilt reveal"><i class="shine">01</i><h4>เสียงของนักเรียน</h4><p>รับฟังความคิดเห็นและเรื่องร้องทุกข์ แล้วนำไปสู่การแก้ไขจริง</p></div>
+    <div class="ab glass tilt reveal"><i class="shine">02</i><h4>กิจกรรมสร้างสรรค์</h4><p>จัดกิจกรรมที่ช่วยให้นักเรียนได้แสดงความสามารถและมีความสุข</p></div>
+    <div class="ab glass tilt reveal"><i class="shine">03</i><h4>โรงเรียนน่าอยู่</h4><p>ดูแลสวัสดิการ อาคารสถานที่ และสิ่งแวดล้อมให้ทุกคนอยู่ร่วมกันได้ดี</p></div>
+  </div>
+</div></section>
+
+<section id="structure"><div class="wrap">
+  <h2 class="reveal"><span class="shine">โครงสร้างการบริหารงานสภานักเรียน</span></h2>
+  <img class="lg" src="images/logo.png" alt="" onerror="this.remove()">
+  <div class="org reveal">
+    <div class="tier"><div class="nd nv">ผู้อำนวยการสถานศึกษา</div></div>
+    <div class="tier"><div class="nd nv">รองผู้อำนวยการกลุ่มบริหารกิจการนักเรียน</div></div>
+    <div class="tier"><div class="nd nv">งานสภานักเรียนและกิจกรรมนักเรียน</div></div>
+    <div class="cols">
+      <div class="col"><h5>คณะกรรมการที่ปรึกษาสภานักเรียน</h5><div class="stack">
+        <div class="nd glass">หัวหน้างานสภานักเรียนและกิจกรรมนักเรียน</div>
+        <div class="nd glass">ครูที่ปรึกษาคณะกรรมการสภานักเรียน</div>
+        <div class="nd glass">นักเรียนที่ปรึกษาคณะกรรมการสภานักเรียน</div></div></div>
+      <div class="col"><h5>คณะกรรมการบริหารสภานักเรียน</h5>
+        <div class="nd top">ประธานคณะกรรมการสภานักเรียน</div>
+        <div class="two">
+          <div class="vpc"><div class="nd mid glass">รองประธานคนที่ 1</div><div class="stack">
+            <div class="nd sm glass">ฝ่ายประชาสัมพันธ์และภาพลักษณ์องค์กร</div><div class="nd sm glass">ฝ่ายโสตทัศนูปกรณ์และเทคโนโลยีสารสนเทศ</div><div class="nd sm glass">ฝ่ายอาคารสถานที่และสิ่งแวดล้อม</div><div class="nd sm glass">ฝ่ายงบประมาณและพัสดุ</div><div class="nd sm glass">ฝ่ายปฏิคมและสวัสดิการ</div></div></div>
+          <div class="vpc"><div class="nd mid glass">รองประธานคนที่ 2</div><div class="stack">
+            <div class="nd sm glass">ฝ่ายวิชาการและการประเมิน</div><div class="nd sm glass">ฝ่ายกิจกรรมและนันทนาการ</div><div class="nd sm glass">ฝ่ายพิธีการและศาสนพิธี</div><div class="nd sm glass">ฝ่ายกิจการนักเรียนและรับเรื่องร้องทุกข์</div><div class="nd sm glass">เลขานุการ</div></div></div>
+        </div></div>
+      <div class="col"><h5>คณะกรรมการสนับสนุนสภานักเรียน</h5><div class="stack">
+        <div class="nd glass">หัวหน้าห้องเรียน</div>
+        <div class="nd glass">อนุกรรมการสภานักเรียน</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2 class="reveal"><span class="shine">คณะกรรมการสภานักเรียน</span></h2>
+  <div class="grid" id="members"></div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2 class="reveal"><span class="shine">ผลงานของสภานักเรียน</span></h2>
+  <div class="works" id="worksList"><p class="empty">กำลังโหลด…</p></div>
+</div></section>
+
+<section id="hearts"><div class="wrap">
+  <h2 class="reveal"><span class="shine">ความในใจถึงสภานักเรียน</span></h2>
+  <p class="lead reveal">ข้อความจากเพื่อนๆ ที่ฝากถึงคณะกรรมการ โดยไม่ระบุชื่อผู้ส่ง อยากเขียนถึงใคร กดที่การ์ดของคนนั้นได้เลย</p>
+  <div class="hwall" id="hwall"><p class="empty">กำลังโหลด…</p></div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <h2 class="reveal"><span class="shine">ปฏิทินกิจกรรม</span></h2>
+  <div class="tl">
+    <div class="ti reveal"><div class="tc glass"><time>มกราคม 2570</time><h4>เลือกตั้งสภานักเรียนรุ่นใหม่</h4><p>ประธานนักเรียนคนต่อไปอาจจะเป็นคุณ</p></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="reveal"><span class="shine">ติดต่อสภานักเรียน</span></h2>
+  <div class="contact">
+    <div class="ct glass tilt reveal"><b>ห้องสภานักเรียน</b><span>โรงเรียนชัยนาทพิทยาคม (ใส่ตำแหน่งห้อง)</span></div>
+    <div class="ct glass tilt reveal"><b>Facebook</b><span>(ใส่ชื่อเพจ)</span></div>
+    <div class="ct glass tilt reveal"><b>Instagram</b><span>(ใส่ชื่อบัญชี)</span></div>
+    <div class="ct glass tilt reveal"><b>ร้องทุกข์ / เสนอแนะ</b><span>แจ้งผ่านฝ่ายกิจการนักเรียนและรับเรื่องร้องทุกข์</span></div>
+  </div>
+  <form class="fm glass reveal" id="msgForm" autocomplete="off">
+    <h3 class="shine">ส่งข้อความถึงสภานักเรียน</h3>
+    <p class="sub">ข้อความจะถึงคณะกรรมการสภานักเรียนโดยตรง</p>
+    <label for="nm">ชื่อ-นามสกุล *</label><input id="nm" name="nm" maxlength="100" required>
+    <div class="two2">
+      <div><label for="cr">ชั้น/ห้อง</label><input id="cr" name="cr" maxlength="50" placeholder="เช่น ม.5/3"></div>
+      <div><label for="cat">หัวข้อ</label><select id="cat" name="cat"><option>ข้อเสนอแนะ</option><option>ร้องทุกข์</option><option>สอบถาม</option><option>อื่นๆ</option></select></div>
+    </div>
+    <label for="ct">ช่องทางติดต่อกลับ (ไม่บังคับ)</label><input id="ct" name="ct" maxlength="100" placeholder="เบอร์โทร / LINE / IG">
+    <label for="msg">ข้อความ *</label><textarea id="msg" name="msg" maxlength="2000" required></textarea>
+    <input class="hp" name="hp" tabindex="-1" aria-hidden="true">
+    <button type="submit">ส่งข้อความ</button>
+    <p id="fmStatus" role="status"></p>
+  </form>
+</div></section>
+
+<footer>© สภานักเรียน โรงเรียนชัยนาทพิทยาคม · <a href="admin.html">สำหรับแอดมิน</a></footer>
+<div class="modal" id="md" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<button id="top" aria-label="กลับขึ้นบน">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+// ===== Splash =====
+const splash=document.getElementById('splash');
+const enter=()=>{splash.classList.add('hide');try{sessionStorage.setItem('seen','1')}catch(e){}};
+splash.addEventListener('click',enter);
+splash.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
+try{if(sessionStorage.getItem('seen'))splash.classList.add('hide')}catch(e){}
+setTimeout(enter,10000);
+
+// ===== ภาพปก 3 รูป =====
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots b')];
+let si=0,st;
+function go(n){
+ si=(n+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle('on',i===si));
+ dots.forEach((d,i)=>{d.classList.remove('on');if(i===si){void d.offsetWidth;d.classList.add('on')}});
+ clearTimeout(st);st=setTimeout(()=>go(si+1),5500);
+}
+st=setTimeout(()=>go(1),5500);
+pv.onclick=()=>go(si-1);nx.onclick=()=>go(si+1);
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+let sx=null;const hero=document.getElementById('hero');
+hero.addEventListener('pointerdown',e=>sx=e.clientX);
+hero.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(si+(e.clientX<sx?1:-1));sx=null});
+
+// ===== ลูกเล่น =====
+const bar=document.getElementById('bar'),nav=document.getElementById('nav'),topb=document.getElementById('top'),hc=document.getElementById('hc');
+addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ nav.classList.toggle('on',scrollY>innerHeight*.7);
+ topb.classList.toggle('on',scrollY>innerHeight);
+ if(scrollY<innerHeight){hc.style.transform=`translateY(${scrollY*.25}px)`;hc.style.opacity=1-scrollY/(innerHeight*.8)}
+},{passive:true});
+topb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const cur=document.getElementById('cur');let cx=0,cy=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{
+ document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');
+ tx=e.clientX;ty=e.clientY;cur.style.opacity=1;
+ cur.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.tilt,.dots b')));
+});
+(function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+document.addEventListener('pointermove',e=>{
+ const t=e.target.closest&&e.target.closest('.tilt');
+ document.querySelectorAll('.tilt.on-t').forEach(el=>{if(el!==t){el.style.transform='';el.classList.remove('on-t')}});
+ if(!t||!t.classList.contains('in'))return;
+ const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ t.classList.add('on-t');t.style.transform=`perspective(800px) rotateX(${-y*10}deg) rotateY(${x*12}deg) translateY(-4px)`;
+});
+// ตัวเลขนับขึ้น
+function count(el){const to=+el.dataset.to,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+const sio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('b').forEach(b=>{if(b.id!=='wc')count(b)});sio.unobserve(x.target)}}),{threshold:.4});
+sio.observe(document.querySelector('.st'));
+window.setWorks=n=>{const w=document.getElementById('wc');w.dataset.to=n;count(w)};
+// ===== กรรมการ (แก้ข้อความ/ชื่อไฟล์รูปได้ที่นี่) =====
+const msg='ขอบคุณทุกคนที่ร่วมทำงานด้วยกัน ขอให้สภานักเรียนรุ่นต่อไปทำสิ่งดีๆ ต่อไป (ข้อความตัวอย่าง)';
+const members=[
+ ['นางสาวขวัญกมล จ๋วงพานิช','รองประธานคนที่ 1'],
+ ['นางสาวแพรพรรณราย ปานสรวง','รองประธานคนที่ 2'],
+ ['นางสาวยิ่งลักษณ์ สินคงป้อง','เลขานุการ'],
+ ['นางสาวรวิวัล ส่งศรี','ฝ่ายปฏิคมและสวัสดิการ'],
+ ['นางสาวกชพร อินทโชติ','ฝ่ายกิจการนักเรียนและรับเรื่องร้องทุกข์'],
+ ['นางสาวสุพิชญา พูลสาริกิจ','ฝ่ายประชาสัมพันธ์และภาพลักษณ์องค์กร'],
+ ['นางสาวภัทรานุช รสแดงชาติ','ฝ่ายงบประมาณและพัสดุ'],
+ ['นายธนาคม ราดำ','ฝ่ายกิจกรรมและนันทนาการ'],
+ ['นายฐนิต พุ่มพุทรา','ฝ่ายวิชาการและการประเมิน'],
+ ['นายณิชานน ป้อมวงศ์','ฝ่ายโสตทัศนูปกรณ์และเทคโนโลยีสารสนเทศ'],
+ ['นายธรรมปพน เสนานันท์','ฝ่ายอาคารสถานที่และสิ่งแวดล้อม']
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('members').innerHTML=members.map((m,i)=>`
+ <div class="m tilt reveal" data-i="${i+1}" tabindex="0" role="button" aria-label="ส่งความในใจถึง ${esc(m[0])}"><div class="photo"><img src="images/members/${i+1}.jpg" alt="${esc(m[0])}" onerror="this.replaceWith('รูปที่ ${i+1}')"></div>
+ <h4>${esc(m[0])}</h4><span class="role">${esc(m[1])}</span><p>${esc(msg)}</p><span class="hint2">ส่งความในใจ →</span></div>`).join('');
+
+// ===== ผลงาน จาก Supabase =====
+(async()=>{
+ const box=document.getElementById('worksList');
+ try{
+  const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await db.from('works').select('*').order('event_date',{ascending:false});
+  if(error)throw error;window.setWorks&&setWorks(data.length);
+  box.innerHTML=data.length?data.map(w=>`<article class="w tilt reveal">${w.image_url?`<img src="${esc(w.image_url)}" alt="${esc(w.title)}" loading="lazy">`:''}
+   <time>${esc(w.event_date)}</time><h4>${esc(w.title)}</h4><p>${esc(w.description)}</p></article>`).join(''):'<p class="empty">ยังไม่มีผลงาน โปรดติดตามเร็วๆ นี้</p>';
+  watch();
+ }catch(e){box.innerHTML='<p class="empty">โหลดผลงานไม่สำเร็จ ตรวจสอบค่าใน config.js</p>';console.error(e)}
+})();
+
+// ===== นับวันที่ทำงาน (เริ่ม 5 ก.พ. 2569 = 2026-02-05, เวลาไทย) =====
+(function(){
+ const tz={timeZone:'Asia/Bangkok'};
+ const t=new Intl.DateTimeFormat('en-CA',tz).format(new Date()).split('-').map(Number);
+ const today=Date.UTC(t[0],t[1]-1,t[2]),start=Date.UTC(2026,1,5),D=86400000;
+ const days=Math.max(0,Math.floor((today-start)/D));
+ let mo=(t[0]-2026)*12+(t[1]-2);if(t[2]<5)mo--;mo=Math.max(0,mo);
+ const rem=Math.floor((today-Date.UTC(2026,1+mo,5))/D);
+ const el=document.getElementById('dn'),str=String(days),n=str.length;
+ el.innerHTML=str.split('').map(()=>'<span class="dg"><b>0</b></span>').join('');
+ el.setAttribute('role','img');el.setAttribute('aria-label',days+' วัน');
+ const tiles=[...el.querySelectorAll('b')];
+ const show=v=>{const s=String(v).padStart(n,'0');tiles.forEach((b,i)=>b.textContent=s[i])};
+ document.getElementById('dw').textContent=Math.floor(days/7).toLocaleString('th-TH');
+ document.getElementById('dm').textContent=mo+(rem?' เดือน '+rem+' วัน':' เดือน');
+ document.getElementById('dh').textContent=(days*24).toLocaleString('th-TH');
+ document.getElementById('dtoday').textContent='วันนี้ '+new Date().toLocaleDateString('th-TH',{...tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ function run(){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/2400,1);show(Math.round(days*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(f)})(t0)}
+ show(0);
+ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){run();o.disconnect()}}),{threshold:.35}).observe(el);
+})();
+// ===== ความในใจถึงกรรมการแต่ละคน =====
+(function(){
+ const people=[{name:'นางสาวสุฐิตา ประเสริฐดี',role:'ประธานสภานักเรียน',photo:'images/president.jpg',msg:document.querySelector('.quote').textContent}]
+  .concat(members.map((m,i)=>({name:m[0],role:m[1],photo:'images/members/'+(i+1)+'.jpg',msg:msg})));
+ const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+ const md=document.getElementById('md'),box=document.getElementById('mbox');
+ let hearts=[];
+ const fmt=d=>new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+ function wall(){
+  document.getElementById('hwall').innerHTML=hearts.length?hearts.slice(0,12).map(h=>`<div class="hw glass tilt reveal"><small>ถึง ${esc(h.member_name)}</small><p>${esc(h.message)}</p><span>— จากเพื่อนคนหนึ่ง · ${fmt(h.created_at)}</span></div>`).join(''):'<p class="empty">ยังไม่มีความในใจ กดที่การ์ดกรรมการเพื่อเป็นคนแรก</p>';
+  watch();
+ }
+ async function load(){
+  try{const {data,error}=await db.from('public_heart_messages').select('*').order('created_at',{ascending:false});if(error)throw error;hearts=data||[]}
+  catch(e){hearts=[];console.error(e)}
+  wall();
+ }
+ function close(){md.classList.remove('on');document.body.style.overflow=''}
+ function open(i){
+  const p=people[i],mine=hearts.filter(h=>h.member_id===i);
+  box.innerHTML=`<button class="x" aria-label="ปิด">×</button>
+  <div class="mh"><div class="photo mp"><img src="${esc(p.photo)}" alt="" onerror="this.remove()"></div><div><span class="role">${esc(p.role)}</span><h3>${esc(p.name)}</h3></div></div>
+  <p class="quote">${esc(p.msg)}</p>
+  <h4 class="sec">ความในใจที่เพื่อนๆ ฝากถึงคนนี้ (${mine.length})</h4>
+  ${mine.length?mine.map(h=>`<div class="hm"><p>${esc(h.message)}</p><span>— จากเพื่อนคนหนึ่ง · ${fmt(h.created_at)}</span></div>`).join(''):'<p class="empty" style="text-align:left">ยังไม่มีข้อความ เป็นคนแรกที่เขียนถึงเขาสิ</p>'}
+  <form id="hf"><h4 class="sec">เขียนความในใจถึงคนนี้</h4>
+   <label for="hm">ข้อความ *</label><textarea id="hm" name="m" maxlength="500" required></textarea>
+   <div class="two2"><div><label for="hs">ชื่อผู้ส่ง * <small>(เห็นเฉพาะแอดมิน ไม่แสดงบนเว็บ)</small></label><input id="hs" name="s" maxlength="100" required></div>
+   <div><label for="hc">ชั้น/ห้อง</label><input id="hc" name="c" maxlength="50"></div></div>
+   <input class="hp" name="hp" tabindex="-1" aria-hidden="true">
+   <button type="submit">ส่งความในใจ</button><p class="st" role="status"></p></form>`;
+  const f=box.querySelector('#hf'),st=box.querySelector('.st'),E=f.elements;
+  f.addEventListener('submit',async e=>{
+   e.preventDefault();if(E.hp.value)return;
+   try{if(Date.now()-(+localStorage.getItem('lastHeart')||0)<30000){st.textContent='ส่งบ่อยเกินไป กรุณารอสักครู่';return}}catch(_){}
+   const b=f.querySelector('button');b.disabled=true;st.textContent='กำลังส่ง…';
+   try{
+    const {error}=await db.from('heart_messages').insert({member_id:i,member_name:p.name,sender_name:E.s.value.trim(),class_room:E.c.value.trim()||null,message:E.m.value.trim()});
+    if(error)throw error;
+    f.reset();st.textContent='ส่งแล้ว! ข้อความจะขึ้นบนเว็บหลังแอดมินตรวจสอบ โดยไม่แสดงชื่อผู้ส่ง';
+    try{localStorage.setItem('lastHeart',Date.now())}catch(_){}
+   }catch(err){st.textContent='ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';console.error(err)}
+   b.disabled=false;
+  });
+  md.classList.add('on');document.body.style.overflow='hidden';box.scrollTop=0;
+ }
+ document.addEventListener('click',e=>{
+  if(e.target===md||e.target.closest('.x'))return close();
+  const t=e.target.closest('.m[data-i],.hb[data-i]');if(t)open(+t.dataset.i);
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')close();
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('.m[data-i]'))open(+e.target.dataset.i);
+ });
+ load();
+})();
+// ===== ส่งข้อความถึงสภานักเรียน =====
+(function(){
+ const f=document.getElementById('msgForm'),st=document.getElementById('fmStatus'),E=f.elements;
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(E.hp.value)return;
+  try{if(Date.now()-(+localStorage.getItem('lastMsg')||0)<30000){st.textContent='ส่งบ่อยเกินไป กรุณารอสักครู่';return}}catch(_){}
+  const btn=f.querySelector('button');btn.disabled=true;st.textContent='กำลังส่ง…';
+  try{
+   const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+   const {error}=await db.from('messages').insert({name:E.nm.value.trim(),class_room:E.cr.value.trim()||null,contact:E.ct.value.trim()||null,category:E.cat.value,message:E.msg.value.trim()});
+   if(error)throw error;
+   f.reset();st.textContent='ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อสภานักเรียน';
+   try{localStorage.setItem('lastMsg',Date.now())}catch(_){}
+  }catch(err){st.textContent='ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';console.error(err)}
+  btn.disabled=false;
+ });
+})();
+watch();setTimeout(watch,1500);setTimeout(watch,4000);
+</script>
+</body>
+</html>
